@@ -1,0 +1,24 @@
+{
+  "name": "magnex-contract-audit-snapshot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
+    "hardhat": "^3.25.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0"
+  },
+  "overrides": {
+    "glob": "^15.0.3",
+    "minimatch": "^11.0.13",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  }
+}
