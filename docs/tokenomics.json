@@ -1,0 +1,65 @@
+{
+  "status": "proposed",
+  "symbol": "MGNX",
+  "network": "BNB Chain",
+  "initialSupply": 1000000000,
+  "presalePriceUSD": 0.0025,
+  "hardCapUSD": 1000000,
+  "allocations": [
+    {
+      "name": "Presale",
+      "tokens": 400000000
+    },
+    {
+      "name": "Liquidity",
+      "tokens": 260000000
+    },
+    {
+      "name": "Reserve",
+      "tokens": 210000000
+    },
+    {
+      "name": "Team",
+      "tokens": 50000000
+    },
+    {
+      "name": "Ecosystem",
+      "tokens": 50000000
+    },
+    {
+      "name": "Community",
+      "tokens": 30000000
+    }
+  ],
+  "tradingFees": {
+    "buyPercent": 1,
+    "sellPercent": 1,
+    "destination": "burn",
+    "scope": "registered V2-style AMM pairs",
+    "walletToWalletPercent": 0,
+    "presaleTransferPercent": 0,
+    "pairToPairPercent": 2
+  },
+  "proceedsUSDAtHardCap": {
+    "liquidity": 650000,
+    "business": 200000,
+    "reserve": 150000,
+    "audit": 0
+  },
+  "releaseGates": [
+    "Legal review",
+    "Independent audit",
+    "Refund policy",
+    "Treasury multisig",
+    "Verified business agreements"
+  ],
+  "softCapUSD": 500000,
+  "presaleDurationDays": 90,
+  "refundIfSoftCapNotMet": true,
+  "tgePercent": 20,
+  "vestingMonths": 12,
+  "vestingPercent": 80,
+  "presaleEnabled": false,
+  "mainnetEnabled": false,
+  "auditCompleted": false
+}
