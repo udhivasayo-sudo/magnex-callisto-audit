@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b12"><title>MAGNEX | Read-only dashboard</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/" data-i18n="brand">MAGNEX GROUP</a><nav>
+<a href="/" data-i18n="home">Home</a><button id="language" type="button">ID</button></nav></header>
+<main><section><p class="eyebrow">MAGNEX / READ ONLY</p>
+<h1 data-i18n="title">Development dashboard</h1>
+<p id="project-status" role="status" data-i18n="loading">Loading project status…</p>
+<div class="grid">
+<article><h2 data-i18n="sale">Presale</h2><strong id="sale-status">—</strong><p data-i18n="closed">Closed. No payments accepted.</p></article>
+<article><h2 data-i18n="mainnet">Mainnet</h2><strong id="mainnet-status">—</strong><p data-i18n="disabled">Deployment and purchases are disabled.</p></article>
+<article><h2 data-i18n="audit">Audit</h2><strong id="audit-status">—</strong><p data-i18n="pending">Independent audit pending.</p></article></div>
+</section>
+<section><h2 data-i18n="walletTitle">Read-only EVM wallet</h2>
+<button id="connect" type="button" class="cta" data-i18n="connect">Connect wallet</button>
+<p id="wallet-status" role="status" data-i18n="notConnected">Not connected. This page never requests signing.</p>
+<dl><dt data-i18n="account">Account</dt><dd id="account">—</dd>
+<dt data-i18n="network">Network</dt><dd id="chain">—</dd>
+<dt data-i18n="balance">Native balance</dt><dd id="balance">—</dd></dl>
+<p data-i18n="walletNotice">This prototype reads the connected EVM account, network and native balance only. It does not generate or store keys, sign transactions, or support Solana.</p>
+</section>
+<section><h2 data-i18n="allocationTitle">Proposed token allocation</h2>
+<p data-i18n="allocationNotice">Draft figures are informational and are not a live token balance or investment offer.</p>
+<dl><dt>Presale</dt><dd>40%</dd><dt>Liquidity</dt><dd>26%</dd><dt>Reserve</dt><dd>21%</dd><dt>Team</dt><dd>5%</dd><dt>Ecosystem</dt><dd>5%</dd><dt>Community</dt><dd>3%</dd></dl>
+<h3 data-i18n="feeTitle">Proposed trading fee</h3>
+<p data-i18n="feeText">1% on buys and 1% on sells, burned directly. Applies only to registered V2-style AMM pairs; wallet-to-wallet and presale transfers are exempt. Pool-to-pool transfers incur both fees.</p>
+</section>
+</main><footer data-i18n="footer">Development only. Not an investment offer.</footer>
+<script src="dashboard.js" defer></script></body></html>
