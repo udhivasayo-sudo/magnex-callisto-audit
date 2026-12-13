@@ -1,0 +1,93 @@
+import { expect } from "chai";
+import { describe, it } from "mocha";
+import { network } from "hardhat";
+
+const { ethers, networkHelpers } = await network.create();
+
+describe("MagnexPresale", function () {
+  it("rejects payment tokens with the wrong decimal scale", async function () {
+    const [owner, treasury] = await ethers.getSigners();
+    const token = await ethers.deployContract("MagnexToken", [owner.address]);
+    const payment = await ethers.deployContract("TestPayment18");
+    const start = (await networkHelpers.time.latest()) + 100;
+    await expect(ethers.deployContract("MagnexPresale", [
+      await payment.getAddress(), await token.getAddress(), treasury.address,
+      start, start + 1000, start + 1100, 1n
+    ])).to.be.revertedWith("decimals");
+  });
+
+  async function setup(cap) {
+    const [owner, buyer, treasury] = await ethers.getSigners();
+    const token = await ethers.deployContract("MagnexToken", [owner.address]);
+    const payment = await ethers.deployContract("TestPayment");
+    const start = (await networkHelpers.time.latest()) + 100;
+    const end = start + 1000;
+    const tge = end + 100;
+    const sale = await ethers.deployContract("MagnexPresale", [
+      await payment.getAddress(), await token.getAddress(), treasury.address, start, end, tge, cap
+    ]);
+    const address = await sale.getAddress();
+    await expect(sale.connect(buyer).setPaused(false)).to.be.revertedWith("treasury");
+    expect(await sale.paused()).to.equal(true);
+    await sale.connect(treasury).setPaused(false);
+    await token.transfer(address, ethers.parseEther("400000000"));
+    const buyerFunding = 1_000_000n * 1_000_000n;
+    await payment.transfer(buyer.address, buyerFunding);
+    await payment.connect(buyer).approve(address, buyerFunding);
+    return { buyer, treasury, token, payment, sale, start, end, tge, buyerFunding };
+  }
+
+  it("escrows payment and releases vested tokens after success", async function () {
+    const { buyer, treasury, token, payment, sale, start, end, tge } = await setup(1000000n);
+    await expect(sale.connect(buyer).buy(1000000n)).to.be.revertedWith("sale");
+    await expect(sale.finalize()).to.be.revertedWith("finalize");
+    await networkHelpers.time.increaseTo(start);
+    await sale.connect(buyer).buy(1000000n);
+    await expect(sale.connect(treasury).withdraw()).to.be.revertedWith("treasury");
+    await networkHelpers.time.increaseTo(end);
+    await expect(sale.finalize()).to.emit(sale, "Finalized").withArgs(true, 1000000n);
+    await sale.connect(treasury).withdraw();
+    expect(await payment.balanceOf(treasury.address)).to.equal(1000000n);
+    await expect(sale.connect(buyer).claim()).to.be.revertedWith("claim");
+    await networkHelpers.time.setNextBlockTimestamp(tge);
+    await expect(sale.connect(buyer).claim()).to.emit(sale, "Claimed").withArgs(buyer.address, ethers.parseEther("80"));
+    expect(await token.balanceOf(buyer.address)).to.equal(ethers.parseEther("80"));
+    await networkHelpers.time.setNextBlockTimestamp(tge + 365 * 86400);
+    await sale.connect(buyer).claim();
+    expect(await token.balanceOf(buyer.address)).to.equal(ethers.parseEther("400"));
+  });
+
+  it("enforces pause, zero amount, and hard-cap boundaries", async function () {
+    const { buyer, treasury, sale, start } = await setup(1n);
+    await sale.connect(treasury).setPaused(true);
+    await networkHelpers.time.increaseTo(start);
+    await expect(sale.connect(buyer).buy(1n)).to.be.revertedWith("sale");
+    await sale.connect(treasury).setPaused(false);
+    await expect(sale.connect(buyer).buy(0n)).to.be.revertedWith("sale");
+    const hardCap = 1_000_000n * 1_000_000n;
+    await expect(sale.connect(buyer).buy(hardCap + 1n)).to.be.revertedWith("sale");
+    await expect(sale.connect(buyer).buy(hardCap)).to.emit(sale, "Purchased")
+      .withArgs(buyer.address, hardCap, ethers.parseEther("400000000"));
+    expect(await sale.raised()).to.equal(hardCap);
+    await expect(sale.connect(buyer).buy(1n)).to.be.revertedWith("sale");
+  });
+
+  it("does not accept purchases at the end timestamp", async function () {
+    const { buyer, sale, start, end } = await setup(1n);
+    await networkHelpers.time.increaseTo(start);
+    await networkHelpers.time.increaseTo(end);
+    await expect(sale.connect(buyer).buy(1n)).to.be.revertedWith("sale");
+  });
+
+  it("refunds a failed sale and prevents double refund", async function () {
+    const { buyer, treasury, payment, sale, start, end, buyerFunding } = await setup(2000000n);
+    await networkHelpers.time.increaseTo(start);
+    await sale.connect(buyer).buy(1000000n);
+    await networkHelpers.time.increaseTo(end);
+    await expect(sale.finalize()).to.emit(sale, "Finalized").withArgs(false, 1000000n);
+    await expect(sale.connect(treasury).withdraw()).to.be.revertedWith("treasury");
+    await expect(sale.connect(buyer).refund()).to.emit(sale, "Refunded").withArgs(buyer.address, 1000000n);
+    expect(await payment.balanceOf(buyer.address)).to.equal(buyerFunding);
+    await expect(sale.connect(buyer).refund()).to.be.revertedWith("empty");
+  });
+});
