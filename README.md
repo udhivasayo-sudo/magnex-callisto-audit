@@ -23,9 +23,9 @@ The free Callisto audit request has not been submitted. Callisto's published pro
 - A 1% sell fee is burned when MGNX transfers to a registered V2-style AMM pair.
 - A transfer between two registered pairs incurs both fees (2% total).
 - Wallet-to-wallet transfers and presale distributions are untaxed.
-- Only the immutable fee rates are fixed; the treasury can register pairs, and registered pairs cannot be removed.
+- The treasury can register V2-style pairs; fee rates are fixed in code and registered pairs cannot be removed.
 - Register the initial pair after adding initial liquidity. Later liquidity operations involving a registered pair are taxed.
-- The registry requires a V2-style pair exposing `token0()` and `token1()`. PancakeSwap V3 does not support fee-on-transfer tokens.
+- Use fee-on-transfer-compatible V2 swap methods and allow for the burn fee in slippage. PancakeSwap V3 and limit orders do not support fee-on-transfer tokens.
 
 ## Build and tests
 
