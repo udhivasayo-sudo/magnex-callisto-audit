@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MAGNEX GROUP is developing magnet supply for robotics and intelligent industry.">
+<meta name="theme-color" content="#070b12">
+<title>MAGNEX GROUP | Robotics & Magnet Technology</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" aria-label="MAGNEX GROUP home">MAGNEX GROUP</a>
+  <nav aria-label="Main navigation">
+    <a href="#about" data-i18n="navAbout">About</a><a href="#industry" data-i18n="navIndustry">Industry</a>
+    <a href="#tokenomics" data-i18n="navTokenomics">Tokenomics</a><a href="#presale" data-i18n="navSale">Presale</a>
+    <a href="#wallet" data-i18n="navWallet">Wallet</a><a href="#transparency" data-i18n="navTransparency">Transparency</a>
+    <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a><a href="#contact" data-i18n="navContact">Contact</a>
+    <button id="language" type="button" aria-label="Change language">ID</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="hero">
+  <div class="hero-copy"><p class="eyebrow">MAGNET TECHNOLOGY / ROBOTICS</p>
+    <h1 data-i18n="heroTitle">Engineering the future of intelligent industry.</h1>
+    <p class="status" data-i18n="stage">DEVELOPMENT STAGE / PRESALE CLOSED</p>
+    <p data-i18n="heroBody">Developing industrial magnet supply for intelligent machines.</p>
+    <a class="cta" href="#industry" data-i18n="explore">Explore MAGNEX</a>
+    <a class="secondary" href="#tokenomics" data-i18n="economics">Proposed token economics</a>
+  </div>
+  <aside class="hero-panel"><div class="coin" aria-hidden="true">M</div>
+    <p class="eyebrow">MGNX / PROPOSED TOKEN</p><strong>$0.0025</strong>
+    <p data-i18n="proposedPrice">Illustrative proposed price per MGNX</p>
+    <dl><div><dt data-i18n="softCap">Draft soft cap</dt><dd>$500,000</dd></div>
+      <div><dt>Hard cap</dt><dd>$1,000,000</dd></div><div><dt data-i18n="network">Planned network</dt><dd>BNB Chain</dd></div>
+      <div><dt data-i18n="supply">Proposed supply</dt><dd>1B MGNX</dd></div></dl>
+    <button disabled data-i18n="saleLocked">Presale closed</button>
+    <p data-i18n="reviewPending">Audit and legal review pending. No payments accepted.</p>
+  </aside>
+</section>
+<section id="about"><h2 data-i18n="aboutTitle">About MAGNEX</h2>
+  <p data-i18n="aboutBody">Our goal is to develop a magnet supply business for robotics and automation. Commercial agreements are not verified.</p></section>
+<section id="industry"><h2 data-i18n="industryTitle">Industry focus</h2><div class="grid">
+  <article><h3>NdFeB magnets</h3><p data-i18n="magnetsBody">Planned sourcing and supply of permanent magnets.</p></article>
+  <article><h3>AI & robotics</h3><p data-i18n="roboticsBody">Target applications include servo motors, actuators and automation.</p></article>
+</div></section>
+<section id="tokenomics"><h2 data-i18n="tokenTitle">Proposed MGNX token allocation</h2>
+  <div class="allocation-bar" role="img" aria-label="Proposed allocation: presale 40%, liquidity 26%, reserve 21%, team 5%, ecosystem 5%, community 3%">
+    <span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p data-i18n="fixedSupply">Proposed fixed supply: 1 billion MGNX. Token has not launched.</p>
+  <div class="grid"><article>Presale — 40%</article><article data-i18n="liquidityShare">Liquidity — 26%</article>
+    <article data-i18n="reserveShare">Reserve — 21%</article><article data-i18n="teamShare">Team — 5%</article>
+    <article>Ecosystem — 5%</article><article data-i18n="communityShare">Community — 3%</article></div>
+  <article class="fee-note">
+    <p><strong>Buy/sell fee:</strong> <span class="fee-en">1% each, burned immediately on registered V2-style AMM pairs. Wallet-to-wallet transfers and presale distributions are exempt.</span><span class="fee-id">Masing-masing 1%, langsung dibakar pada pool AMM V2 yang terdaftar. Transfer antardompet dan distribusi presale bebas fee.</span></p>
+    <p><span class="fee-en">Add initial liquidity before registering the pair. Later liquidity operations involving that pair are taxed. PancakeSwap V3 does not support fee-on-transfer tokens.</span><span class="fee-id">Tambahkan likuiditas awal sebelum mendaftarkan pool. Operasi likuiditas berikutnya yang menyentuh pool dikenai fee. PancakeSwap V3 tidak mendukung token fee-on-transfer.</span></p>
+  </article>
+</section>
+<section id="presale"><h2 data-i18n="saleTitle">Proposed presale terms</h2>
+  <div class="grid"><article><strong>$0.0025</strong><p data-i18n="tokenPrice">Illustrative price per token</p></article>
+    <article><strong>$500,000</strong><p data-i18n="softCap">Draft soft cap</p></article>
+    <article><strong>$1,000,000</strong><p>Draft hard cap</p></article><article><strong>90 days</strong><p data-i18n="draftDuration">Unapproved draft duration</p></article></div>
+  <p data-i18n="saleTerms">Draft vesting: 20% at TGE and 80% linearly over 12 months. Full refund if the soft cap is missed is a proposal, subject to final terms and audited implementation.</p>
+  <button disabled data-i18n="saleLocked">Presale closed</button><p data-i18n="noPayments">Not open. No payments accepted. No returns are guaranteed.</p>
+</section>
+<section id="estimate"><p class="eyebrow">TOKEN PLANNER / SIMULATION</p><h2 data-i18n="plannerTitle">Illustrative allocation planner</h2>
+  <article><label for="usd" data-i18n="amountLabel">Illustrative USD amount</label>
+    <input id="usd" type="number" min="0" max="1000000" step="0.01" value="100">
+    <div class="grid"><div><p data-i18n="estimated">Estimated MGNX</p><strong id="estimate-total">40,000</strong></div>
+      <div><p data-i18n="atTge">20% at TGE</p><strong id="estimate-tge">8,000</strong></div>
+      <div><p data-i18n="vested">80% vesting</p><strong id="estimate-vest">32,000</strong></div></div>
+    <p data-i18n="simulationOnly">Illustration only. No payment, reservation or return guarantee.</p>
+  </article>
+</section>
+<section id="wallet"><h2 data-i18n="walletTitle">Wallet connection</h2><article>
+  <button class="cta" id="wallet-connect" type="button" data-i18n="connectWallet">Connect EVM wallet</button>
+  <p id="wallet-info" role="status" data-i18n="readOnly">Not connected. Read-only access.</p></article>
+  <p data-i18n="walletLimit">This prototype reads an injected EVM account only. It does not create or store keys, sign transactions, or support Solana.</p>
+</section>
+<section id="transparency"><p class="eyebrow">TRANSPARENCY / RISK</p><h2 data-i18n="proceedsTitle">Illustrative use of full-cap proceeds</h2>
+  <div class="grid"><article><strong>65%</strong><p data-i18n="liquidity">Liquidity</p></article>
+    <article><strong>20%</strong><p data-i18n="businessDevelopment">Business development</p></article>
+    <article><strong>15%</strong><p data-i18n="reserve">Reserve</p></article></div>
+  <p data-i18n="proceedsNote">Illustrative only; not funds raised. Audit funding arrangements are pending.</p>
+  <h3 data-i18n="faq">Frequently asked questions</h3>
+  <details><summary data-i18n="qOpen">Is the presale open?</summary><p data-i18n="aOpen">No. Payments are disabled pending independent audit, legal review and explicit approval.</p></details>
+  <details><summary data-i18n="qRisk">What are the risks?</summary><p data-i18n="aRisk">The token may lose all value. Business plans, liquidity and launch are not guaranteed.</p></details>
+</section>
+<section id="roadmap"><h2 data-i18n="roadmapTitle">Roadmap</h2><ol>
+  <li data-i18n="road1">Corporate website and infrastructure</li><li data-i18n="road2">Contract development and local testing</li>
+  <li data-i18n="road3">Wallet and dashboard implementation</li><li data-i18n="road4">Independent audit and legal review</li>
+  <li data-i18n="road5">Any launch subject to approval and release gates</li></ol></section>
+<section id="contact"><h2 data-i18n="contactTitle">Contact</h2>
+  <p data-i18n="contactBody">Official contact details have not yet been verified for publication.</p></section>
+</main>
+<footer>MAGNEX GROUP — <span data-i18n="footer">Development stage. Not an offer to sell securities or tokens.</span></footer>
+<script src="site.js" defer></script>
+</body>
+</html>
