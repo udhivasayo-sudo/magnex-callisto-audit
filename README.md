@@ -2,6 +2,8 @@
 
 This public repository contains the current MAGNEX Solidity source and its local test/build files.
 
+It now also includes the public website and read-only dashboard source (`index.html`, `style.css`, `site.js`, and `dashboard/`). The website and dashboard disclose the proposed 1% buy and 1% sell burn fees. These static files were deployed to https://magnexgroup.tech/ on 2026-12-13; the API and blockchain deployment were unchanged.
+
 ## Status
 
 **Draft snapshot; not audited; not ready for deployment.** The presale source still marks unsold-token handling as pending. Sale dates, TGE, payment asset, and treasury multisig remain deployment/release decisions. No public sale or mainnet deployment is authorized.
