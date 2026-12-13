@@ -4,18 +4,28 @@ This public repository contains the current MAGNEX Solidity source and its local
 
 ## Status
 
-**Draft snapshot; not audited; not ready for deployment.** The presale source still marks unsold-token handling as pending. The project specification also leaves sale dates, TGE, payment asset, treasury multisig, and unsold-token policy unresolved. No public sale or mainnet deployment is authorized.
+**Draft snapshot; not audited; not ready for deployment.** The presale source still marks unsold-token handling as pending. Sale dates, TGE, payment asset, and treasury multisig remain deployment/release decisions. No public sale or mainnet deployment is authorized.
 
 The free Callisto audit request has not been submitted. Callisto's published process asks projects to submit contracts only when the code is final and ready for deployment.
 
 ## Production contract scope
 
-- `contracts/MagnexToken.sol` — fixed-supply MGNX token
+- `contracts/MagnexToken.sol` — fixed-supply MGNX with fixed 1% buy and 1% sell burn fees
 - `contracts/MagnexPresale.sol` — paused presale draft
 - `contracts/MagnexVesting.sol` — vesting wallet
 - `contracts/MagnexLiquidityLock.sol` — ERC-20 liquidity-token lock
 
 `TestPayment.sol` and `TestPayment18.sol` are local test fixtures, not production assets.
+
+## Trading fees
+
+- A 1% buy fee is burned when MGNX transfers from a registered V2-style AMM pair.
+- A 1% sell fee is burned when MGNX transfers to a registered V2-style AMM pair.
+- A transfer between two registered pairs incurs both fees (2% total).
+- Wallet-to-wallet transfers and presale distributions are untaxed.
+- Only the immutable fee rates are fixed; the treasury can register pairs, and registered pairs cannot be removed.
+- Register the initial pair after adding initial liquidity. Later liquidity operations involving a registered pair are taxed.
+- The registry requires a V2-style pair exposing `token0()` and `token1()`. PancakeSwap V3 does not support fee-on-transfer tokens.
 
 ## Build and tests
 
