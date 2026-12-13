@@ -33,6 +33,8 @@ The free Callisto audit request has not been submitted. Callisto's published pro
 
 Requirements: Node.js 22.13 or later.
 
+A guarded testnet helper is available as `npm run activate:testnet`. It requires `BNB_TESTNET_RPC_URL`, `BNB_TESTNET_PRIVATE_KEY`, and `TEST_PRESALE_ADDRESS`; it only runs on BNB testnet, verifies treasury authorization and full token funding, and cannot activate a mainnet presale.
+
 ```sh
 npm install
 npx hardhat compile
