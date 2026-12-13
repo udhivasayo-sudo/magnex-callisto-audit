@@ -6,7 +6,8 @@
   "engines": { "node": ">=22.13.0" },
   "scripts": {
     "compile": "hardhat compile",
-    "test": "hardhat test"
+    "test": "hardhat test",
+    "activate:testnet": "hardhat run scripts/activate-testnet.js --network bnbTestnet"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
