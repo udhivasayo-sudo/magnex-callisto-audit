@@ -6,7 +6,7 @@ It now also includes the public website and read-only dashboard source (`index.h
 
 ## Status
 
-**Draft snapshot; not audited; not ready for deployment.** The presale source still marks unsold-token handling as pending. Sale dates, TGE, payment asset, and treasury multisig remain deployment/release decisions. No public sale or mainnet deployment is authorized.
+**Draft snapshot; not audited; not ready for deployment.** Unsold MGNX held by the presale contract is locked for 1827 days (five years) from finalization, then releasable only to the immutable treasury; a failed sale locks the remaining presale tokens while refunds remain available. Sale dates, TGE, payment asset, and treasury multisig remain deployment/release decisions. No public sale or mainnet deployment is authorized.
 
 The presale contract starts paused. Unpausing is treasury-only and restricted to local development, BNB testnet (97), or BNB mainnet (56), before the sale end and finalization. This is only a code capability; no presale contract is deployed or sale authorized.
 
