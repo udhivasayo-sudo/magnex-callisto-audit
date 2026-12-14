@@ -27,7 +27,7 @@ contract MagnexPresale is ReentrancyGuard {
         require(s > block.timestamp && e > s && g >= e && cap > 0 && cap <= HARD_CAP, "parameters");
         payment=p; token=t; treasury=tr; start=s; end=e; tge=g; softCap=cap;
     }
-    function setPaused(bool value) external { require(msg.sender == treasury, "treasury"); require(value || block.chainid == 31337 || block.chainid == 97, "testnet only"); paused=value; emit PauseChanged(value); }
+    function setPaused(bool value) external { require(msg.sender == treasury, "treasury"); require(value || (block.chainid == 31337 || block.chainid == 97 || block.chainid == 56) && block.timestamp < end && !finalized, "activation"); paused=value; emit PauseChanged(value); }
     event PauseChanged(bool paused);
     event Purchased(address indexed buyer, uint256 paymentAmount, uint256 tokenAmount);
     event Finalized(bool successful, uint256 amountRaised);
