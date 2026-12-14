@@ -8,6 +8,8 @@ It now also includes the public website and read-only dashboard source (`index.h
 
 **Draft snapshot; not audited; not ready for deployment.** The presale source still marks unsold-token handling as pending. Sale dates, TGE, payment asset, and treasury multisig remain deployment/release decisions. No public sale or mainnet deployment is authorized.
 
+The presale contract starts paused. Unpausing is treasury-only and restricted to local development, BNB testnet (97), or BNB mainnet (56), before the sale end and finalization. This is only a code capability; no presale contract is deployed or sale authorized.
+
 The free Callisto audit request has not been submitted. Callisto's published process asks projects to submit contracts only when the code is final and ready for deployment.
 
 ## Production contract scope
