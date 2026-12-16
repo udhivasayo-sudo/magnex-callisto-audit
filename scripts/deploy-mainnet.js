@@ -67,8 +67,8 @@ async function main() {
     ? BigInt(process.env.MAINNET_SOFT_CAP)
     : DEFAULT_SOFT_CAP;
 
-  if (start <= BigInt(latest.timestamp) || end <= start || tge < end) {
-    throw new Error("Sale timestamps must be future start < end <= TGE");
+  if (start <= BigInt(latest.timestamp) || end <= start || tge !== end) {
+    throw new Error("Sale timestamps must be future start < end, and TGE must equal the sale end");
   }
   if (softCap <= 0n || softCap > hardCap) {
     throw new Error("MAINNET_SOFT_CAP must be positive and no greater than the hard cap, in payment-token base units");

@@ -66,7 +66,7 @@ contract MagnexPresale is ReentrancyGuard {
                 IERC20Metadata(address(t)).decimals() == 18,
             "decimals"
         );
-        require(s > block.timestamp && e > s && g >= e, "parameters");
+        require(s > block.timestamp && e > s && g == e, "parameters");
 
         uint256 hardCap = 1_000_000 * 10 ** uint256(pDecimals);
         require(cap > 0 && cap <= hardCap, "parameters");
