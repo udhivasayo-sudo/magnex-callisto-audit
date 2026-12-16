@@ -45,7 +45,7 @@ npx hardhat test
 
 Hardhat is configured for Solidity 0.8.24 and OpenZeppelin Contracts 5.4.0. The latest local suite run passed 13 tests, including 1% AMM buy/sell burns and 1827-day unsold-token locks on successful and failed sales. Testnet deployment requires externally supplied `BNB_TESTNET_RPC_URL` and `BNB_TESTNET_PRIVATE_KEY`; no secrets or deployment credentials are included here.
 
-BNB mainnet (chain ID 56) is configured as a Hardhat network target and reads `BNB_MAINNET_RPC_URL` and `BNB_MAINNET_PRIVATE_KEY` from the encrypted keystore. No mainnet deployment or activation command is included. Final payment asset, sale terms, treasury governance, testnet end-to-end verification, and independent audit remain open release gates.
+BNB mainnet (chain ID 56) is configured as a Hardhat target. The guarded `npm run deploy:mainnet` command requires an explicit confirmation value and the approved treasury, six-decimal payment-token address, sale timestamps, TGE, and soft cap. It deploys MGNX and a paused presale; it does not fund or unpause the sale. The treasury must fund the full 400,000,000 MGNX allocation before activation. The command has not been executed. Final payment asset, sale terms, treasury governance, testnet end-to-end verification, and independent audit remain open release gates.
 
 ## Audit disclosure
 
