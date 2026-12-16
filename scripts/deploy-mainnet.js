@@ -1,6 +1,8 @@
 import { network } from "hardhat";
 
 const ALLOCATION = 400_000_000n * 10n ** 18n;
+// Owner-approved BNB-Peg BSC-USD (USDT), 18 decimals.
+const APPROVED_PAYMENT_TOKEN = "0x55d398326f99059fF775485246999027B3197955";
 const DEPLOY_CONFIRMATION = "DEPLOY_MAGNEX_PRESALE_ON_BNB_MAINNET";
 
 function required(name) {
@@ -38,9 +40,9 @@ async function main() {
   if (chain.chainId !== 56n) throw new Error("BNB mainnet only (chain ID 56)");
 
   const treasury = address(ethers, "MAINNET_TREASURY");
-  const paymentAddress = address(ethers, "MAINNET_PAYMENT_TOKEN");
+  const paymentAddress = ethers.getAddress(APPROVED_PAYMENT_TOKEN);
   const paymentCode = await ethers.provider.getCode(paymentAddress);
-  if (paymentCode === "0x") throw new Error("MAINNET_PAYMENT_TOKEN has no contract code");
+  if (paymentCode === "0x") throw new Error("Approved BNB payment token has no contract code");
 
   const payment = new ethers.Contract(
     paymentAddress,
@@ -48,8 +50,8 @@ async function main() {
     ethers.provider
   );
   const paymentDecimals = Number(await payment.decimals());
-  if (paymentDecimals !== 6 && paymentDecimals !== 18) {
-    throw new Error("Payment token must use 6 or 18 decimals");
+  if (paymentDecimals !== 18) {
+    throw new Error("Approved BNB-Peg BSC-USD contract must report 18 decimals");
   }
   const hardCap = 1_000_000n * 10n ** BigInt(paymentDecimals);
 
