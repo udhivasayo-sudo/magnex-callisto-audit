@@ -8,12 +8,45 @@ describe("MagnexPresale", function () {
   it("rejects payment tokens with the wrong decimal scale", async function () {
     const [owner, treasury] = await ethers.getSigners();
     const token = await ethers.deployContract("MagnexToken", [owner.address]);
-    const payment = await ethers.deployContract("TestPayment18");
+    const payment = await ethers.deployContract("TestPayment8");
     const start = (await networkHelpers.time.latest()) + 100;
     await expect(ethers.deployContract("MagnexPresale", [
       await payment.getAddress(), await token.getAddress(), treasury.address,
       start, start + 1000, start + 1100, 1n
     ])).to.be.revertedWith("decimals");
+  });
+
+  it("supports 18-decimal payment tokens with equivalent pricing", async function () {
+    const [owner, buyer, treasury] = await ethers.getSigners();
+    const token = await ethers.deployContract("MagnexToken", [owner.address]);
+    const payment = await ethers.deployContract("TestPayment18");
+    const start = (await networkHelpers.time.latest()) + 100;
+    const end = start + 1000;
+    const tge = end + 100;
+    const sale = await ethers.deployContract("MagnexPresale", [
+      await payment.getAddress(),
+      await token.getAddress(),
+      treasury.address,
+      start,
+      end,
+      tge,
+      ethers.parseEther("1")
+    ]);
+    const saleAddress = await sale.getAddress();
+    const onePaymentToken = ethers.parseEther("1");
+    await sale.connect(treasury).setPaused(false);
+    await token.transfer(saleAddress, ethers.parseEther("400000000"));
+    await payment.transfer(buyer.address, onePaymentToken);
+    await payment.connect(buyer).approve(saleAddress, onePaymentToken);
+
+    expect(await sale.paymentDecimals()).to.equal(18);
+    expect(await sale.HARD_CAP()).to.equal(ethers.parseEther("1000000"));
+    expect(await sale.PAYMENT_TO_TOKEN_RATE()).to.equal(400n);
+    await networkHelpers.time.increaseTo(start);
+    await expect(sale.connect(buyer).buy(onePaymentToken))
+      .to.emit(sale, "Purchased")
+      .withArgs(buyer.address, onePaymentToken, ethers.parseEther("400"));
+    expect(await sale.raised()).to.equal(onePaymentToken);
   });
 
   async function setup(cap) {
