@@ -49,7 +49,10 @@ async function main() {
     ethers.provider
   );
   const paymentDecimals = Number(await payment.decimals());
-  if (paymentDecimals !== 6) throw new Error("Payment token must use 6 decimals");
+  if (paymentDecimals !== 6 && paymentDecimals !== 18) {
+    throw new Error("Payment token must use 6 or 18 decimals");
+  }
+  const hardCap = 1_000_000n * 10n ** BigInt(paymentDecimals);
 
   const start = timestamp("MAINNET_SALE_START");
   const end = timestamp("MAINNET_SALE_END");
@@ -59,8 +62,8 @@ async function main() {
   if (latest === null || start <= BigInt(latest.timestamp) || end <= start || tge < end) {
     throw new Error("Sale timestamps must be future start < end <= TGE");
   }
-  if (softCap <= 0n || softCap > HARD_CAP) {
-    throw new Error("MAINNET_SOFT_CAP must be positive and no greater than the hard cap, in 6-decimal payment-token base units");
+  if (softCap <= 0n || softCap > hardCap) {
+    throw new Error("MAINNET_SOFT_CAP must be positive and no greater than the hard cap, in payment-token base units");
   }
 
   const [deployer] = await ethers.getSigners();
@@ -95,7 +98,7 @@ async function main() {
     end: end.toString(),
     tge: tge.toString(),
     softCap: softCap.toString(),
-    hardCap: HARD_CAP.toString(),
+    hardCap: hardCap.toString(),
     paused: await sale.paused(),
     nextRequiredAction: {
       from: treasury,
