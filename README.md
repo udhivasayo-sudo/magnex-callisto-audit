@@ -6,7 +6,7 @@ It also includes the public website and read-only dashboard source. The website 
 
 ## Status
 
-**Presale closed. Source is not independently audited. No BNB mainnet contract or sale has been deployed.** The approved draft terms, payment asset, and owner-selected treasury address are reflected in the guarded deployment helper. The helper checks for an active Safe multisig before deployment. The latest BNB RPC check returned no contract code for the selected treasury address, so deployment is currently blocked until an active Safe address is provided.
+**Presale closed. Source is not independently audited. No BNB mainnet contract or sale has been deployed.** The approved draft terms, payment asset, and owner-selected treasury address are reflected in the guarded deployment helper. The owner selected a single-signer treasury wallet, not a Safe multisig. One wallet controls treasury actions, so loss or compromise of its signing key could affect project funds.
 
 The sale contract starts paused. Unsold MGNX held by the presale contract is locked for 1827 days (five years) from finalization, then releasable only to the immutable treasury. If the sale fails, buyer refunds remain available.
 
@@ -45,7 +45,7 @@ Hardhat is configured for Solidity 0.8.24 and OpenZeppelin Contracts 5.4.0. The 
 
 ## BNB mainnet deployment configuration
 
-The guarded `npm run deploy:mainnet` command targets BNB mainnet (chain ID 56), requires explicit deployment confirmation, and pins the owner-approved BNB-Peg BSC-USD (USDT) contract `0x55d398326f99059fF775485246999027B3197955`. It verifies that the payment token reports 18 decimals and that treasury `0xfe2056B27e9A75f1B3572D725A17B7F563BA00A0` is a deployed Safe multisig with at least two owners and a threshold of at least two. The latest BNB `eth_getCode` check for this address returned `0x` (no contract code), so the helper will refuse deployment until this is changed to an active Safe address.
+The guarded `npm run deploy:mainnet` command targets BNB mainnet (chain ID 56), requires explicit deployment confirmation, and pins the owner-approved BNB-Peg BSC-USD (USDT) contract `0x55d398326f99059fF775485246999027B3197955`. It verifies that the payment token reports 18 decimals and uses `0xc2aAdc02E6F1941B95144C3f413ba2ccc7852202` as the owner-selected single-signer treasury. The address is not a Safe multisig; the owner must retain control of its signing key.
 
 Approved draft defaults are $0.0025 per MGNX, 500,000 USDT soft cap, 1,000,000 USDT hard cap, a start time one hour after deployment, 90-day duration, TGE at sale end, and 20% claimable at TGE with the rest linear over 365 days. The script deploys MGNX and a paused presale; it does not fund or unpause the sale. The treasury must transfer the full 400,000,000 MGNX allocation before activation. The fixed price assumes the selected payment token stays near USD 1 and uses no price oracle.
 
