@@ -6,7 +6,7 @@ It now also includes the public website and read-only dashboard source (`index.h
 
 ## Status
 
-**Draft snapshot; not audited; not ready for deployment.** Unsold MGNX held by the presale contract is locked for 1827 days (five years) from finalization, then releasable only to the immutable treasury; a failed sale locks the remaining presale tokens while refunds remain available. Sale dates, TGE, payment asset, and treasury multisig remain deployment/release decisions. No public sale or mainnet deployment is authorized.
+**Draft snapshot; not audited; not ready for deployment.** Unsold MGNX held by the presale contract is locked for 1827 days (five years) from finalization, then releasable only to the immutable treasury; a failed sale locks the remaining presale tokens while refunds remain available. Sale dates, TGE, soft cap, and treasury multisig remain deployment/release decisions. No public sale or mainnet deployment is authorized.
 
 The presale contract starts paused. Unpausing is treasury-only and restricted to local development, BNB testnet (97), or BNB mainnet (56), before the sale end and finalization. This is only a code capability; no presale contract is deployed or sale authorized.
 
@@ -45,7 +45,7 @@ npx hardhat test
 
 Hardhat is configured for Solidity 0.8.24 and OpenZeppelin Contracts 5.4.0. The latest local suite run passed 14 tests, including 6/18-decimal price conversion, 1% AMM buy/sell burns, and 1827-day unsold-token locks on successful and failed sales. Testnet deployment requires externally supplied `BNB_TESTNET_RPC_URL` and `BNB_TESTNET_PRIVATE_KEY`; no secrets or deployment credentials are included here.
 
-BNB mainnet (chain ID 56) is configured as a Hardhat target. The guarded `npm run deploy:mainnet` command requires an explicit confirmation value and the approved treasury, 6- or 18-decimal payment-token address, sale timestamps, TGE, and soft cap. It deploys MGNX and a paused presale; it does not fund or unpause the sale. The treasury must fund the full 400,000,000 MGNX allocation before activation. The command has not been executed. A BNB-Peg BSC-USD (USDT) candidate is `0x55d398326f99059fF775485246999027B3197955` (18 decimals); this payment asset remains unapproved. Final payment asset, sale terms, treasury governance, testnet end-to-end verification, and independent audit remain open release gates.
+BNB mainnet (chain ID 56) is configured as a Hardhat target. The guarded `npm run deploy:mainnet` command requires explicit confirmation, the treasury, sale timestamps, TGE, and soft cap. It is pinned to the owner-approved BNB-Peg BSC-USD (USDT) contract `0x55d398326f99059fF775485246999027B3197955` and verifies its 18 decimals on chain. It deploys MGNX and a paused presale; it does not fund or unpause the sale. The treasury must fund the full 400,000,000 MGNX allocation before activation. The command has not been executed. The fixed price assumes the selected token remains near USD 1 and uses no price oracle. Dates, soft cap, treasury governance, testnet end-to-end verification, and independent audit remain open release gates.
 
 ## Audit disclosure
 
