@@ -90,4 +90,45 @@ describe("MagnexPresale", function () {
     expect(await payment.balanceOf(buyer.address)).to.equal(buyerFunding);
     await expect(sale.connect(buyer).refund()).to.be.revertedWith("empty");
   });
+
+  it("locks successful-sale unsold MGNX for 1827 days, then releases it once to treasury", async function () {
+    const { buyer, treasury, token, sale, start, end } = await setup(1000000n);
+    await networkHelpers.time.increaseTo(start);
+    await sale.connect(buyer).buy(1000000n);
+    await networkHelpers.time.increaseTo(end);
+    await sale.finalize();
+
+    const sold = ethers.parseEther("400");
+    const unsold = ethers.parseEther("400000000") - sold;
+    expect(await sale.unsoldTokens()).to.equal(unsold);
+    const finalizedAt = BigInt((await ethers.provider.getBlock("latest")).timestamp);
+    const unlockAt = await sale.unsoldUnlockAt();
+    expect(unlockAt).to.equal(finalizedAt + await sale.UNSOLD_LOCK_DURATION());
+    await expect(sale.connect(buyer).releaseUnsoldTokens()).to.be.revertedWith("locked");
+
+    await networkHelpers.time.increaseTo(unlockAt);
+    await expect(sale.connect(buyer).releaseUnsoldTokens())
+      .to.emit(sale, "UnsoldTokensReleased").withArgs(treasury.address, unsold);
+    expect(await token.balanceOf(treasury.address)).to.equal(unsold);
+    await expect(sale.connect(buyer).releaseUnsoldTokens()).to.be.revertedWith("locked");
+  });
+
+  it("locks the full allocation after a failed sale while refunds remain available", async function () {
+    const { buyer, treasury, token, payment, sale, start, end, buyerFunding } = await setup(2000000n);
+    await networkHelpers.time.increaseTo(start);
+    await sale.connect(buyer).buy(1000000n);
+    await networkHelpers.time.increaseTo(end);
+    await sale.finalize();
+
+    const allocation = ethers.parseEther("400000000");
+    expect(await sale.unsoldTokens()).to.equal(allocation);
+    const unlockAt = await sale.unsoldUnlockAt();
+    await expect(sale.connect(buyer).releaseUnsoldTokens()).to.be.revertedWith("locked");
+    await expect(sale.connect(buyer).refund()).to.emit(sale, "Refunded").withArgs(buyer.address, 1000000n);
+    expect(await payment.balanceOf(buyer.address)).to.equal(buyerFunding);
+
+    await networkHelpers.time.increaseTo(unlockAt);
+    await sale.connect(buyer).releaseUnsoldTokens();
+    expect(await token.balanceOf(treasury.address)).to.equal(allocation);
+  });
 });
