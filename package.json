@@ -7,7 +7,8 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "activate:testnet": "hardhat run scripts/activate-testnet.js --network bnbTestnet"
+    "activate:testnet": "hardhat run scripts/activate-testnet.js --network bnbTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy-mainnet.js --network bnbMainnet"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
