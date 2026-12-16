@@ -45,6 +45,8 @@ npx hardhat test
 
 Hardhat is configured for Solidity 0.8.24 and OpenZeppelin Contracts 5.4.0. Testnet deployment requires externally supplied `BNB_TESTNET_RPC_URL` and `BNB_TESTNET_PRIVATE_KEY`; no secrets or deployment credentials are included here.
 
+BNB mainnet (chain ID 56) is configured as a Hardhat network target and reads `BNB_MAINNET_RPC_URL` and `BNB_MAINNET_PRIVATE_KEY` from the encrypted keystore. No mainnet deployment or activation command is included. Final payment asset, sale terms, treasury governance, testnet end-to-end verification, and independent audit remain open release gates.
+
 ## Audit disclosure
 
 No independent security audit has been completed. This publication is a source snapshot for audit preparation, not an audit result, investment offer, or claim of production readiness.
