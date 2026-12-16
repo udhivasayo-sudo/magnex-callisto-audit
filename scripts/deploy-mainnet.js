@@ -7,7 +7,7 @@ const DEFAULT_SALE_DURATION = 90n * 24n * 60n * 60n;
 // Owner-approved BNB-Peg BSC-USD (USDT), 18 decimals.
 const APPROVED_PAYMENT_TOKEN = "0x55d398326f99059fF775485246999027B3197955";
 // Treasury address explicitly provided by the owner. It is immutable in both contracts.
-const APPROVED_TREASURY = "0x571c6ae2fd8852775e7e26826c8829746b7561a2";
+const APPROVED_TREASURY = "0xfe2056B27e9A75f1B3572D725A17B7F563BA00A0";
 const DEPLOY_CONFIRMATION = "DEPLOY_MAGNEX_PRESALE_ON_BNB_MAINNET";
 
 function required(name) {
