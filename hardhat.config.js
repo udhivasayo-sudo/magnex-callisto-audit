@@ -15,6 +15,13 @@ export default defineConfig({
       chainId: 97,
       url: configVariable("BNB_TESTNET_RPC_URL"),
       accounts: [configVariable("BNB_TESTNET_PRIVATE_KEY")]
+    },
+    bnbMainnet: {
+      type: "http",
+      chainType: "generic",
+      chainId: 56,
+      url: configVariable("BNB_MAINNET_RPC_URL"),
+      accounts: [configVariable("BNB_MAINNET_PRIVATE_KEY")]
     }
   }
 });
