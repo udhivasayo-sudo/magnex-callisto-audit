@@ -1,6 +1,5 @@
 import { network } from "hardhat";
 
-const HARD_CAP = 1_000_000n * 10n ** 6n;
 const ALLOCATION = 400_000_000n * 10n ** 18n;
 const DEPLOY_CONFIRMATION = "DEPLOY_MAGNEX_PRESALE_ON_BNB_MAINNET";
 
