@@ -13,7 +13,7 @@ const DEPLOY_CONFIRMATION = "DEPLOY_MAGNEX_PRESALE_ON_BNB_MAINNET";
 function required(name) {
   const value = process.env[name];
   if (typeof value !== "string" || value.length === 0) {
-    throw new Error(\`Missing required environment value: \${name}\`);
+    throw new Error(`Missing required environment value: ${name}`);
   }
   return value;
 }
@@ -21,7 +21,7 @@ function required(name) {
 function timestamp(name) {
   const value = required(name);
   if (!/^[0-9]+$/.test(value)) {
-    throw new Error(\`\${name} must be a Unix timestamp in seconds\`);
+    throw new Error(`${name} must be a Unix timestamp in seconds`);
   }
   return BigInt(value);
 }
@@ -55,7 +55,7 @@ async function verifySafeTreasury(ethers, treasury) {
 
 async function main() {
   if (process.env.CONFIRM_MAGNEX_MAINNET_DEPLOY !== DEPLOY_CONFIRMATION) {
-    throw new Error(\`Set CONFIRM_MAGNEX_MAINNET_DEPLOY=\${DEPLOY_CONFIRMATION} to authorize this deployment command\`);
+    throw new Error(`Set CONFIRM_MAGNEX_MAINNET_DEPLOY=${DEPLOY_CONFIRMATION} to authorize this deployment command`);
   }
 
   const connection = await network.create();
