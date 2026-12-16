@@ -1,6 +1,9 @@
 import { network } from "hardhat";
 
 const ALLOCATION = 400_000_000n * 10n ** 18n;
+const DEFAULT_SOFT_CAP = 500_000n * 10n ** 18n;
+const DEFAULT_START_DELAY = 60n * 60n;
+const DEFAULT_SALE_DURATION = 90n * 24n * 60n * 60n;
 // Owner-approved BNB-Peg BSC-USD (USDT), 18 decimals.
 const APPROVED_PAYMENT_TOKEN = "0x55d398326f99059fF775485246999027B3197955";
 const DEPLOY_CONFIRMATION = "DEPLOY_MAGNEX_PRESALE_ON_BNB_MAINNET";
@@ -54,13 +57,23 @@ async function main() {
     throw new Error("Approved BNB-Peg BSC-USD contract must report 18 decimals");
   }
   const hardCap = 1_000_000n * 10n ** BigInt(paymentDecimals);
-
-  const start = timestamp("MAINNET_SALE_START");
-  const end = timestamp("MAINNET_SALE_END");
-  const tge = timestamp("MAINNET_TGE");
-  const softCap = BigInt(required("MAINNET_SOFT_CAP"));
   const latest = await ethers.provider.getBlock("latest");
-  if (latest === null || start <= BigInt(latest.timestamp) || end <= start || tge < end) {
+  if (latest === null) throw new Error("Cannot read latest BNB block");
+
+  const start = process.env.MAINNET_SALE_START
+    ? timestamp("MAINNET_SALE_START")
+    : BigInt(latest.timestamp) + DEFAULT_START_DELAY;
+  const end = process.env.MAINNET_SALE_END
+    ? timestamp("MAINNET_SALE_END")
+    : start + DEFAULT_SALE_DURATION;
+  const tge = process.env.MAINNET_TGE
+    ? timestamp("MAINNET_TGE")
+    : end;
+  const softCap = process.env.MAINNET_SOFT_CAP
+    ? BigInt(process.env.MAINNET_SOFT_CAP)
+    : DEFAULT_SOFT_CAP;
+
+  if (start <= BigInt(latest.timestamp) || end <= start || tge < end) {
     throw new Error("Sale timestamps must be future start < end <= TGE");
   }
   if (softCap <= 0n || softCap > hardCap) {
