@@ -12,8 +12,20 @@ describe("MagnexPresale", function () {
     const start = (await networkHelpers.time.latest()) + 100;
     await expect(ethers.deployContract("MagnexPresale", [
       await payment.getAddress(), await token.getAddress(), treasury.address,
-      start, start + 1000, start + 1100, 1n
+      start, start + 1000, start + 1000, 1n
     ])).to.be.revertedWith("decimals");
+  });
+
+  it("requires TGE to equal the presale end", async function () {
+    const [owner, treasury] = await ethers.getSigners();
+    const token = await ethers.deployContract("MagnexToken", [owner.address]);
+    const payment = await ethers.deployContract("TestPayment");
+    const start = (await networkHelpers.time.latest()) + 100;
+    const end = start + 1000;
+    await expect(ethers.deployContract("MagnexPresale", [
+      await payment.getAddress(), await token.getAddress(), treasury.address,
+      start, end, end + 1, 1n
+    ])).to.be.revertedWith("parameters");
   });
 
   it("supports 18-decimal payment tokens with equivalent pricing", async function () {
@@ -22,7 +34,7 @@ describe("MagnexPresale", function () {
     const payment = await ethers.deployContract("TestPayment18");
     const start = (await networkHelpers.time.latest()) + 100;
     const end = start + 1000;
-    const tge = end + 100;
+    const tge = end;
     const sale = await ethers.deployContract("MagnexPresale", [
       await payment.getAddress(),
       await token.getAddress(),
@@ -55,7 +67,7 @@ describe("MagnexPresale", function () {
     const payment = await ethers.deployContract("TestPayment");
     const start = (await networkHelpers.time.latest()) + 100;
     const end = start + 1000;
-    const tge = end + 100;
+    const tge = end;
     const sale = await ethers.deployContract("MagnexPresale", [
       await payment.getAddress(), await token.getAddress(), treasury.address, start, end, tge, cap
     ]);
@@ -81,10 +93,15 @@ describe("MagnexPresale", function () {
     await expect(sale.finalize()).to.emit(sale, "Finalized").withArgs(true, 1000000n);
     await sale.connect(treasury).withdraw();
     expect(await payment.balanceOf(treasury.address)).to.equal(1000000n);
-    await expect(sale.connect(buyer).claim()).to.be.revertedWith("claim");
-    await networkHelpers.time.setNextBlockTimestamp(tge);
-    await expect(sale.connect(buyer).claim()).to.emit(sale, "Claimed").withArgs(buyer.address, ethers.parseEther("80"));
-    expect(await token.balanceOf(buyer.address)).to.equal(ethers.parseEther("80"));
+    const claimTx = await sale.connect(buyer).claim();
+    const claimReceipt = await claimTx.wait();
+    const claimBlock = await ethers.provider.getBlock(claimReceipt.blockNumber);
+    const elapsed = BigInt(claimBlock.timestamp) - BigInt(tge);
+    const initial = ethers.parseEther("80");
+    const linearVested = (ethers.parseEther("320") * elapsed) / (365n * 86400n);
+    const expectedAtFirstClaim = initial + linearVested;
+    await expect(claimTx).to.emit(sale, "Claimed").withArgs(buyer.address, expectedAtFirstClaim);
+    expect(await token.balanceOf(buyer.address)).to.equal(expectedAtFirstClaim);
     await networkHelpers.time.setNextBlockTimestamp(tge + 365 * 86400);
     await sale.connect(buyer).claim();
     expect(await token.balanceOf(buyer.address)).to.equal(ethers.parseEther("400"));
