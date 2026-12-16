@@ -19,7 +19,7 @@ The free Callisto audit request has not been submitted. Callisto's published pro
 - `contracts/MagnexVesting.sol` — vesting wallet
 - `contracts/MagnexLiquidityLock.sol` — ERC-20 liquidity-token lock
 
-`TestPayment.sol`, `TestPayment18.sol`, and `TestAmmPair.sol` are test fixtures, not production assets.
+`TestPayment.sol`, `TestPayment8.sol`, `TestPayment18.sol`, and `TestAmmPair.sol` are test fixtures, not production assets.
 
 ## Trading fees
 
@@ -45,7 +45,7 @@ npx hardhat test
 
 Hardhat is configured for Solidity 0.8.24 and OpenZeppelin Contracts 5.4.0. The latest local suite run passed 14 tests, including 6/18-decimal price conversion, 1% AMM buy/sell burns, and 1827-day unsold-token locks on successful and failed sales. Testnet deployment requires externally supplied `BNB_TESTNET_RPC_URL` and `BNB_TESTNET_PRIVATE_KEY`; no secrets or deployment credentials are included here.
 
-BNB mainnet (chain ID 56) is configured as a Hardhat target. The guarded `npm run deploy:mainnet` command requires an explicit confirmation value and the approved treasury, 6- or 18-decimal payment-token address, sale timestamps, TGE, and soft cap. It deploys MGNX and a paused presale; it does not fund or unpause the sale. The treasury must fund the full 400,000,000 MGNX allocation before activation. The command has not been executed. Final payment asset, sale terms, treasury governance, testnet end-to-end verification, and independent audit remain open release gates.
+BNB mainnet (chain ID 56) is configured as a Hardhat target. The guarded `npm run deploy:mainnet` command requires an explicit confirmation value and the approved treasury, 6- or 18-decimal payment-token address, sale timestamps, TGE, and soft cap. It deploys MGNX and a paused presale; it does not fund or unpause the sale. The treasury must fund the full 400,000,000 MGNX allocation before activation. The command has not been executed. A BNB-Peg BSC-USD (USDT) candidate is `0x55d398326f99059fF775485246999027B3197955` (18 decimals); this payment asset remains unapproved. Final payment asset, sale terms, treasury governance, testnet end-to-end verification, and independent audit remain open release gates.
 
 ## Audit disclosure
 
